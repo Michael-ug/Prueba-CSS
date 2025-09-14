@@ -1,0 +1,232 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+menu {
+    grid-area: menu;
+    height: 25px;
+    background-color: rgb(255, 0, 0);
+    color: black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 15px;
+    font-size: 20px;
+    position: relative;
+    animation: move 5s ease-in infinite;
+}
+@keyframes move {
+    0%{
+        background-color: white;
+    }
+    25%{
+        background-color: blue;
+    }
+    50%{
+        background-color: white;
+    }
+}
+
+menu div{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-left: 10px;
+}
+.lista{
+    padding: 0px 10px;
+    text-decoration: none;
+    color: black;
+    text-shadow: 
+    -1px -1px 0 white,  
+     1px -1px 0 white,  
+    -1px  1px 0 white,  
+     1px  1px 0 white;  
+}
+.logo{
+    width: 50px;
+    height: 50px;
+    border-radius: 30%;
+    margin: 0px 20px 0px 0px;
+}
+.header {
+    grid-area: barra;
+    background-image: url(../img/rayas-opacas.png);
+    background-size: cover;
+    border-top: 1px solid black;
+    align-items: center;
+    padding: 10px 30px;
+    text-align: center;
+     text-shadow: 
+    -1px -1px 0 white,  
+     1px -1px 0 white,  
+    -1px  1px 0 white,  
+     1px  1px 0 white; 
+}
+
+.seccion-principal {
+    grid-area: principal;
+    display: grid;
+    background-image: url(../img/Fondo-movil.png);
+    background-size: cover;
+    overflow-y: scroll;
+}
+.cards {
+    overflow-y: none;
+}
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgb(255, 255, 255);
+    border-radius: 10px;
+    overflow: hidden;
+    object-fit: cover;
+    padding: 10px;
+    margin: 10px;
+}
+.card img {
+    border-radius: 10%;
+    margin: 20px;
+    transition: all 1s;
+}
+.card img:hover{
+    transform: rotate(360deg) scale(1.1);
+}
+.card p {
+    background-color: blue;
+    color: white;
+    width: 290px;
+    font-size: 18px;
+    text-align: center;
+    border-radius: 15px;
+    margin: 10px;
+}
+.boton {
+    background-color: rgb(241, 104, 104);
+    padding: 9px 15px;
+    color:rgb(0, 0, 0);
+    text-decoration: none;
+    border: 0.5px solid rgb(255, 0, 0);
+    border-radius: 25px;    
+    transition: all 0.3s;
+    display: inline-block;
+}
+.boton:hover{
+    background-color: red;
+    color:white;
+    transform: scale(1.1);
+
+}
+.Precio {
+    background-color: white;
+    width: 120px;
+    text-align: center;
+    border-radius: 15px;
+    font-size: 25px;
+    font-weight: bold;
+    color: rgb(0, 13, 128);
+    transition: all 0.3s;
+}
+.Precio:hover{
+    color: blue;
+    transform: scale(1.5);
+}
+.numeros {
+    display: flex;
+    justify-content: center;
+    margin: 20px;;
+}
+.nume {
+    background-color: white;
+    border: 1px solid rgb(0, 0, 0);
+    padding: 10px;
+}
+.footer {
+    grid-area: footer;
+    color: white;
+    text-align: center;
+    background-color: rgb(141, 62, 62);
+    padding: 10px;
+}
+.iconos {
+    padding: 0px 10px;
+    font-size: 20px;
+    color: rgb(255, 254, 254);
+    transition: all 0.3s;
+}
+.iconos:hover{
+    color: white;
+    transform: scale(1.1);
+}
+.container {
+    display: grid;
+    height: 100vh;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: 
+    "menu"
+    "barra"
+    "principal"
+    "footer";
+}
+@media (min-width: 576px){
+    .container {
+        display: grid;
+        grid-template-columns: 12rem 1fr;
+        grid-template-areas:  
+        "barra barra"
+        "menu principal"
+        "menu principal"
+        "footer footer";
+    }
+    menu {
+        height: 81.65vh;
+    }
+    menu div {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+    }
+    
+    .logo{
+        width: 100px;
+        height: 100px;
+        border-radius: 30%;
+        margin: 0px 0px 20px 0px;
+        justify-content: center;
+        transition: all 1s;
+    }
+    .logo:hover{
+        transform: rotate(360deg) scale(1.5);
+        padding: 20px;
+    }
+    .seccion-principal {
+        background-image: url(../img/fondo-desktop.png);
+        background-size: cover;
+    }
+    .lista{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 20px 0px;
+        font-size: 19px;
+    }
+    .lista p {
+        margin-top: 10px;
+    }
+    .barra {
+        padding: 5px 47%;
+    }
+    .cards{
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr ;
+        gap: 10px;
+        padding: 10px 20px;
+        background-size: auto;
+    }
+    .numeros {
+        align-items: center;
+    }
+}
